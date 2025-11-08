@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Profile</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <!-- ===== Navbar ===== -->
+    <header class="bank-navbar">
+        <div class="logo">
+
+            <h2>MyBank</h2>
+        </div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="dashboard.html" class="active">Home</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="transfer.html">Transfer</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+
+        <div class="nav-actions">
+            <span id="usernameDisplay">Welcome, User</span>
+            <button id="logoutBtn">Logout</button>
+            <div class="menu-icon" id="menuIcon">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </header>
+    <main class="profile">
+        <h3>User Information</h3>
+        <form id="profileForm">
+            <label>Name<input type="text" id="name"></label>
+            <label>Email<input type="email" id="email" readonly></label>
+            <label>Password<input type="password" id="password"></label>
+            <button type="submit">Save Changes</button>
+        </form>
+    </main>
+
+    <script>
+        const loggedUser = localStorage.getItem('logged_in_user');
+        const userData = JSON.parse(localStorage.getItem('bank_user') || '{}');
+
+        if (!loggedUser) {
+            window.location.href = 'index.html';
+        }
+
+        document.getElementById('name').value = userData.name;
+        document.getElementById('email').value = userData.email;
+        document.getElementById('password').value = userData.password;
+
+        document.getElementById('profileForm').addEventListener('submit', e => {
+            e.preventDefault();
+            userData.name = document.getElementById('name').value.trim();
+            userData.password = document.getElementById('password').value.trim();
+            localStorage.setItem('bank_user', JSON.stringify(userData));
+            alert('Profile updated successfully!');
+        });
+
+        document.getElementById('usernameDisplay').textContent = `Welcome, ${userData.name || 'User'}`;
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('logged_in_user');
+            window.location.href = 'index.html';
+        });
+
+        // Highlight active navbar link based on current page
+        const currentPage = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+
+    </script>
+</body>
+
+</html>

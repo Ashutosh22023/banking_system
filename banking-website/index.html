@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Banking System - Login</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <div id="blur-overlay"></div>
+
+    <!-- Registration Popup -->
+    <div id="register-popup" class="popup">
+        <div class="popup-content">
+            <h2>Register to Continue</h2>
+            <form id="registerForm">
+                <label>Name<input type="text" id="regName" required></label>
+                <label>Email<input type="email" id="regEmail" required></label>
+                <label>Password<input type="password" id="regPass" required minlength="4"></label>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <main id="app">
+        <section class="auth-card">
+            <h1>Login</h1>
+            <form id="loginForm">
+                <label>Email<input type="email" id="loginEmail" required></label>
+                <label>Password<input type="password" id="loginPass" required></label>
+                <button type="submit">Login</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

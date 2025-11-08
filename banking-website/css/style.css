@@ -1,0 +1,410 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: systme-ui, Segoe UI, Roboto, Arial;
+  background: #f4f7fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.auth-card {
+  background: white;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(10, 10, 20, 0, 0.08);
+  width: 360px;
+  text-align: center;
+}
+
+.auth-card h1 {
+  margin-bottom: 16px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.auth-card button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #0b76ef;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Popup and blur */
+
+#blur-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  display: none;
+  z-index: 5;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  text-align: center;
+}
+
+.popup-content input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.popup-content button {
+  margin-top: 10px;
+  width: 100%;
+  background: #0b76ef;
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.popup-content button:hover {
+  background: #095ec2;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+th {
+  background: #0b76ef;
+  color: white;
+}
+tr:nth-child(even) {
+  background: #f2f2f2;
+}
+
+.transfer,
+.transactions,
+.profile {
+  margin-top: 100px;
+  text-align: center;
+}
+
+.transfer form,
+.profile form {
+  display: inline-block;
+  text-align: left;
+  margin-top: 20px;
+}
+
+.transfer input,
+.profile input {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.transfer button,
+.profile button {
+  width: 100%;
+  padding: 10px;
+  background: #0b76ef;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+/* ===== Dashboard Layout ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f5f8ff;
+  margin: 0;
+  padding-top: 80px;
+  color: #333;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #007bff, #004e92);
+  color: white;
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.balance-card h1 {
+  font-size: 48px;
+  margin: 15px 0;
+}
+
+.balance-buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.balance-buttons button {
+  background: #fff;
+  color: #004e92;
+  border: none;
+  padding: 10px 25px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.balance-buttons button:hover {
+  background: #ffd700;
+  color: black;
+}
+
+/* ===== Quick Actions ===== */
+.quick-actions {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.action-box {
+  background: #004e92;
+  color: white;
+  border-radius: 12px;
+  padding: 25px 10px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.action-box:hover {
+  background: #007bff;
+  transform: scale(1.05);
+}
+
+/* ===== Recent Transactions ===== */
+.recent-transactions {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.recent-transactions table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.recent-transactions th,
+.recent-transactions td {
+  border-bottom: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.recent-transactions th {
+  background: #004e92;
+  color: white;
+}
+
+.recent-transactions tr:hover {
+  background: #f2f6ff;
+}
+
+/* ===== Banking Navbar ===== */
+.bank-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background: linear-gradient(90deg, #004e92, #000428);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.bank-navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bank-navbar .logo img {
+  width: 35px;
+  height: 35px;
+}
+
+.bank-navbar .nav-links {
+  display: flex;
+  gap: 25px;
+  transition: all 0.3s ease;
+}
+
+.bank-navbar .nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.bank-navbar .nav-links a:hover,
+.bank-navbar .nav-links a.active {
+  color: #ffd700;
+  border-bottom: 2px solid #ffd700;
+  padding-bottom: 3px;
+}
+
+.bank-navbar .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.bank-navbar #logoutBtn {
+  background: #e50914;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.bank-navbar #logoutBtn:hover {
+  background: #ff2b2b;
+}
+
+#usernameDisplay {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ===== Menu Icon ===== */
+.menu-icon {
+  width: 25px;
+  height: 20px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.menu-icon div {
+  width: 100%;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .bank-navbar {
+    padding: 0 20px;
+  }
+
+  .bank-navbar .nav-links {
+    position: fixed;
+    top: 70px;
+    right: -100%;
+    background: #001f3f;
+    height: 100vh;
+    width: 200px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding-top: 50px;
+    gap: 25px;
+  }
+
+  .bank-navbar .nav-links.active {
+    right: 0;
+  }
+
+  .bank-navbar .menu-icon {
+    display: flex;
+  }
+
+  .bank-navbar .nav-actions span {
+    display: none;
+  }
+
+  .bank-navbar #logoutBtn {
+    display: none;
+  }
+}
+
+/* ===== Menu Animation ===== */
+.menu-icon.active div:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.menu-icon.active div:nth-child(2) {
+  opacity: 0;
+}
+.menu-icon.active div:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}

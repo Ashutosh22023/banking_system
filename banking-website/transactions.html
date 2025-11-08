@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Transactions</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <!-- ===== Navbar ===== -->
+    <header class="bank-navbar">
+        <div class="logo">
+
+            <h2>MyBank</h2>
+        </div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="dashboard.html" class="active">Home</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="transfer.html">Transfer</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+
+        <div class="nav-actions">
+            <span id="usernameDisplay">Welcome, User</span>
+            <button id="logoutBtn">Logout</button>
+            <div class="menu-icon" id="menuIcon">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="transactions">
+        <h3>All Transactions</h3>
+        <table id="transactionTable">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Note</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </main>
+
+    <script>
+        const loggedUser = localStorage.getItem('logged_in_user');
+        const userData = JSON.parse(localStorage.getItem('bank_user') || '{}');
+
+        if (!loggedUser) {
+            window.location.href = 'index.html';
+        }
+
+        const tbody = document.querySelector('#transactionTable tbody');
+        if (userData.transactions && userData.transactions.length) {
+            userData.transactions.forEach(tx => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+          <td>${tx.date}</td>
+          <td>${tx.type}</td>
+          <td>₹${tx.amount}</td>
+          <td>${tx.note || '-'}</td>
+        `;
+                tbody.appendChild(tr);
+            });
+        } else {
+            tbody.innerHTML = '<tr><td colspan="4">No transactions yet.</td></tr>';
+        }
+
+        document.getElementById('usernameDisplay').textContent = `Welcome, ${userData.name || 'User'}`;
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('logged_in_user');
+            window.location.href = 'index.html';
+        });
+
+        // Highlight active navbar link based on current page
+        const currentPage = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+
+    </script>
+</body>
+
+</html>
